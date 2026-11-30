@@ -487,7 +487,7 @@ h1 {
 .project:hover::before { opacity: 1; }
 
 .project--wide {
-  grid-column: span 3;
+  grid-column: span 2;
   flex-direction: row;
 }
 .project--wide .project__art { flex: 0 0 38%; aspect-ratio: auto; min-height: 260px; }

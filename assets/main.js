@@ -79,6 +79,7 @@
 
   const reposEl = document.querySelector(".repos");
   const user = reposEl.dataset.user;
+  const hidden = [`${user}.github.io`, "WhereIsMyBeer"];
   const fallback = () => {
     reposEl.innerHTML = `<p class="repos__note">Couldn't reach GitHub right now — browse everything on <a href="https://github.com/${user}" target="_blank" rel="noopener">github.com/${user}</a>.</p>`;
   };
@@ -87,7 +88,7 @@
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then((repos) => {
       const list = repos
-        .filter((r) => !r.archived && r.name !== `${user}.github.io`)
+        .filter((r) => !r.archived && !hidden.includes(r.name))
         .slice(0, 6);
       if (!list.length) return fallback();
       reposEl.innerHTML = list.map((r) => `
