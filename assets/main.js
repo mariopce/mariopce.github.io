@@ -28,7 +28,7 @@
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
 
-    document.querySelectorAll(".projects, .bento, .writing, .hero__text").forEach((group) => {
+    document.querySelectorAll(".projects, .bento, .community, .writing, .hero__text").forEach((group) => {
       group.querySelectorAll(".reveal").forEach((el, i) => el.style.setProperty("--d", `${i * 70}ms`));
     });
     reveals.forEach((el) => io.observe(el));
