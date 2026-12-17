@@ -10,16 +10,14 @@ Plain HTML/CSS/JS — no build step, no dependencies.
 ## Structure
 
 ```
-index.html                    the whole page (all texts live here)
-assets/styles.css             styles, light/dark theme tokens at the top
-assets/main.js                theme toggle, animations, live GitHub repos
-assets/favicon.svg
-codelabs/tomtom-android-sdk/  old TomTom Maps SDK codelab
+index.html                    portfolio and contact information
+style.css                     responsive styles
+robot.js                      animated robot
+motion.js                     sculpture controls, animation and navigation
+old-page/                     previous portfolio and its assets
+codelabs/tomtom-android-sdk/  shared TomTom Maps SDK codelab
 scripts/deploy-ovh.sh         upload to OVH (saramak.pl)
 ```
-
-Edit texts in `index.html`. The live "Recently active" list is loaded from the GitHub API;
-repos hidden from it are listed in `hidden` in `assets/main.js`.
 
 ## Preview locally
 
@@ -27,7 +25,7 @@ repos hidden from it are listed in `hidden` in `assets/main.js`.
 python3 -m http.server 4173
 ```
 
-Open http://localhost:4173.
+Open http://localhost:4173/ or http://localhost:4173/old-page/.
 
 ## Upload to GitHub Pages (mariopce.github.io)
 
@@ -75,8 +73,12 @@ Commit first — the script uploads the last commit (`HEAD`), not unsaved edits.
 scripts/deploy-ovh.sh
 ```
 
-It asks for the FTP password (type it, nothing is shown), uploads `index.html`,
-`assets/` and `codelabs/` into `www/`, and lists the folder at the end.
+The script uploads the styles, scripts, archive and codelabs before replacing
+the main index. Existing unrelated files stay in place. Use
+`scripts/deploy-ovh.sh --list` to check the destination without uploading.
+On first connection, verify the host key with OVH and accept it using
+interactive SFTP. Enter the password when prompted or supply `OVH_PASS`
+through your local secret manager for SFTP.
 
 If the plan has no SFTP, use FTP over TLS (needs `brew install lftp`):
 
